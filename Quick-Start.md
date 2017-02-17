@@ -14,7 +14,7 @@ We start from the simplest `HelloWorld` example step by step to demonstrate the 
   platform :ios, '9.0'
   use_frameworks!
   target "HelloWorld" do
-# XWebView 0.12.0 required for Swift 3.0.2. See https://github.com/xwv/XWebView if targeting versions of Swift below this.
+    # XWebView 0.12.0 required for Swift 3.0.2. See https://github.com/xwv/XWebView if targeting versions of Swift below this.
     pod 'XWebView', '~> 0.12.0'
   end
   ```
