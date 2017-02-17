@@ -8,7 +8,7 @@ We start from the simplest `HelloWorld` example step by step to demonstrate the 
 
 2. Use [CocoaPods](https://cocoapods.org/) to install XWebView
 
-  Close the project you just created. In the root directory of the project, create a file named `Podfile` which contains only 3 lines:
+  Close the project you just created. In the root directory of the project, create a file named `Podfile` with the following contents:
 
   ```
   platform :ios, '9.0'
