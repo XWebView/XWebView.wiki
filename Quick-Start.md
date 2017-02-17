@@ -11,9 +11,12 @@ We start from the simplest `HelloWorld` example step by step to demonstrate the 
   Close the project you just created. In the root directory of the project, create a file named `Podfile` which contains only 3 lines:
 
   ```
-  platform :ios, '8.1'
+  platform :ios, '9.0'
   use_frameworks!
-  pod 'XWebView', '~> 0.9.2'
+  target "HelloWorld" do
+# XWebView 0.12.0 required for Swift 3.0.2. See https://github.com/xwv/XWebView if targeting versions of Swift below this.
+    pod 'XWebView', '~> 0.12.0'
+  end
   ```
 
   Then run `pod install` in terminal to setup a workspace for you. When finished, open the `HelloWorld.xcworkspace` created by CocoaPods.
@@ -26,9 +29,9 @@ We start from the simplest `HelloWorld` example step by step to demonstrate the 
   // Do any additional setup after loading the view, typically from a nib.
   let webview = WKWebView(frame: view.frame, configuration: WKWebViewConfiguration())
   view.addSubview(webview)
-  webview.loadPlugin(HelloWorld(), namespace: "helloWorld")
-  let root = NSBundle.mainBundle().resourceURL!
-  let url = root.URLByAppendingPathComponent("index.html")
+  webview.loadPlugin(HelloWorld(), namespace: "HelloWorld")
+  let root = Bundle.main.resourceURL!
+  let url = root.appendingPathComponent("index.html")
   webview.loadFileURL(url, allowingReadAccessToURL: root)
   ````
 
@@ -43,11 +46,12 @@ We start from the simplest `HelloWorld` example step by step to demonstrate the 
   import UIKit
 
   class HelloWorld : NSObject {
-      func show(text: AnyObject?) {
+  // Add an underscore before parameter name (ie. make it anonymous) to prevent method name changing to showWithText when added to JavaScript environment.
+      func show(_ text: AnyObject?) {
           let title = text as? String
-          dispatch_async(dispatch_get_main_queue()) {
-              let alert = UIAlertView(title: title, message: nil, delegate: nil, cancelButtonTitle: "OK")
-              alert.show()
+          DispatchQueue.main.async {
+            let alert = UIAlertView(title: title, message: nil, delegate: nil, cancelButtonTitle: "OK")
+            alert.show()
           }
       }
   }
@@ -64,7 +68,7 @@ We start from the simplest `HelloWorld` example step by step to demonstrate the 
     </head>
     <body>
       <br />
-      <input type='button' value='Hello' onclick='helloWorld.show("Hello, world!");' />
+      <input type='button' value='Hello' onclick='window.HelloWorld.show("Hello, world!");' />
     </body>
   </html>
   ```
