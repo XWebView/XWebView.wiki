@@ -32,7 +32,7 @@ We start from the simplest `HelloWorld` example step by step to demonstrate the 
   webview.loadPlugin(HelloWorld(), namespace: "HelloWorld")
   let root = Bundle.main.resourceURL!
   let url = root.appendingPathComponent("index.html")
-  webview.loadFileURL(url, allowingReadAccessToURL: root)
+  webview.loadFileURL(url, allowingReadAccessTo: root)
   ````
 
   Don't forget to import WebKit and XWebView frameworks.
